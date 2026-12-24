@@ -37,8 +37,7 @@ window.SITE_CONFIG = {
   ],
   leadershipGroups: ['department', 'navy_hq', 'ffc', 'netc', 'nswc', 'marines_hq', 'ncis_hq'],
   divisionOrder: ['ffc', 'netc', 'nswc', 'marines_div', 'mrr', 'tecom', 'mesg'],
-  spotlight: { branchIds: ['navy', 'marines', 'ncis'], mediaByBranch: { navy: null, marines: null, ncis: null } },
-  homeFeature: { imageId: 'depnav_wide_wedge', label: 'DEPNAV WIDE WEDGE', title: 'The Department, together.', caption: 'A DEPNAV Wide Wedge formation.', linkLabel: 'Explore the branches' },
+  homeFeature: { imageId: 'depnav_wide_wedge', label: 'DEPNAV WIDE WEDGE', title: 'The Department, together.', caption: 'A DEPNAV Wide Wedge formation. See this and more public imagery in the media gallery.', linkLabel: 'View the media gallery' },
 
   // Change a person's displayName or portrait here; all role cards and charts update.
   people: {
@@ -216,9 +215,9 @@ window.SITE_CONFIG = {
     home: {
       titleFirst: 'Honour, Courage,', titleSecond: 'Commitment',
       intro: 'The Department of the Navy brings together the United States Navy, the United States Marine Corps, and the Naval Criminal Investigative Service.',
-      lowerLabel: 'THE DEPARTMENT', lowerTitle: 'Find your place in the story.',
-      lowerText: 'Explore the three branches, their divisions and units, and the leadership that connects them.',
-      actionLabel: 'GET INVOLVED', actionTitle: 'Explore the branches.', actionText: 'Discover the Navy, Marine Corps, and NCIS in one place.'
+      peopleTitle: 'Meet the people behind the Department.',
+      peopleText: 'Start with the Department leadership, then meet the leaders across each branch and command.',
+      actionLabel: 'GET INVOLVED', actionTitle: 'Ready to take part?', actionText: 'See the public entry routes and information for each branch.'
     },
     about: {
       heroTitle: 'A department with three branches.', heroIntro: 'The Department of the Navy is home to the Navy, Marine Corps, and NCIS.',

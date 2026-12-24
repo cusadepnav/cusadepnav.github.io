@@ -4,7 +4,7 @@ Static, dependency-free GitHub Pages site for the Department of the Navy (DEPNAV
 
 ## Pages
 
-- `index.html`: three-branch homepage
+- `index.html`: homepage with routes to branches, divisions, leadership, directory, organization, media, and public information
 - `about/index.html`: department overview
 - `navy/index.html`, `marines/index.html`, and `ncis/index.html`: branch profiles
 - `organization/index.html`, `directory/index.html`, and `leadership/index.html`: command explorer, searchable public directory, and leadership
@@ -32,7 +32,7 @@ For a portrait or gallery image, place an approved file under `assets/` and set 
 
 Branch and division insignia live under `assets/logos/`. Their paths and alt text are centralized in `images` inside `assets/config.js`; the `imageId` on a branch or division selects its logo in cards, branch pages, the organization chart, and the gallery. The site palette is in `assets/styles.css`: navy blue for the department and Navy, red for Marine Corps, and black for NCIS.
 
-The command explorer and directory read the same `organizations`, `units`, `positions`, and `people` entries. Navy division `positionIds` populate their division profiles, the leadership page, the directory, and the explorer. Add future Marine division roles using the same pattern and include the division ID in `leadershipGroups`. For a named person without a verified Roblox profile, leave `robloxId`, `profileUrl`, and `portrait` null; the name remains visible without an invented link or image. The directory excludes entries explicitly named `[REDACTED]` while the organization chart still shows their place in the structure. The homepage spotlight uses `spotlight.branchIds` and `spotlight.mediaByBranch`; set a branch's media value to an approved key in `images` to replace its seal with a photo.
+The command explorer and directory read the same `organizations`, `units`, `positions`, and `people` entries. Navy division `positionIds` populate their division profiles, the leadership page, the directory, and the explorer. Add future Marine division roles using the same pattern and include the division ID in `leadershipGroups`. For a named person without a verified Roblox profile, leave `robloxId`, `profileUrl`, and `portrait` null; the name remains visible without an invented link or image. The directory excludes entries explicitly named `[REDACTED]` while the organization chart still shows their place in the structure. The homepage division links come from each branch's `unitIds` and each division's `page`.
 
 The DEPNAV Wide Wedge and front-view photos live in `assets/photos/`. `homeFeature.imageId` selects the homepage flagship photo; `galleryPhotos` places both full images on the Media page. To add a public gallery photo, first place the approved file under `assets/`, then add an `images` entry with a descriptive `src` and `alt`. Add a `galleryPhotos` item such as `{ imageId: 'fleet_event', organizationId: 'navy', date: '2026-12-24', caption: 'Public event caption', credit: 'Photographer or group' }`. Optional dates and credits appear only when provided. Use only material cleared for public display.
 

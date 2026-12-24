@@ -113,24 +113,37 @@ function home() {
   const text = copy('home');
   return `<section class="home-intro wrap"><div class="home-hero-line" aria-hidden="true"></div><h1>${esc(text.titleFirst)}<br><em>${esc(text.titleSecond)}</em></h1><div class="intro-bottom"><p>${esc(text.intro)}</p><a href="${config.homeFeature ? '#home-feature' : '#branches'}" class="round-arrow" aria-label="${config.homeFeature ? 'View the DEPNAV Wide Wedge' : 'Explore the three branches'}">↓</a></div></section>
     ${homeFeature()}
+    <section class="home-section-heading wrap"><div><span class="section-label">THE THREE BRANCHES</span><h2>One department. Three services.</h2></div><p>Start with the Navy, Marine Corps, or NCIS to see what each branch does and how it is organised.</p></section>
     <section id="branches" class="branch-grid wrap" aria-label="The three branches">${config.branchOrder.map(id => branchPanel(id)).join('')}</section>
-    ${branchSpotlight()}
-    <section class="home-lower wrap"><div><span class="section-label">${esc(text.lowerLabel)}</span><h2>${lineBreakTitle(text.lowerTitle)}</h2><p>${esc(text.lowerText)}</p>${leadershipInline(positionIdsFor('department'))}${link('organization/', 'View the organization')}</div>${image(org('department').imageId, 'home-visual')}</section>
-    <section class="action-strip wrap"><div><span class="section-label">${esc(text.actionLabel)}</span><h2>${esc(text.actionTitle)}</h2><p>${esc(text.actionText)}</p></div>${link('join/', 'Explore the branches', 'button button-dark')}</section>`;
+    ${homeCommands()}
+    <section class="home-people wrap"><div><span class="section-label">THE PEOPLE</span><h2>${esc(text.peopleTitle)}</h2><p>${esc(text.peopleText)}</p>${leadershipInline(positionIdsFor('department'))}${link('leadership/', 'Meet the leadership')}</div><div class="home-directory-card"><span class="section-label">PUBLIC DIRECTORY</span><h3>Looking for someone or somewhere specific?</h3><p>Search leaders, headquarters, divisions, and units by name or abbreviation.</p>${link('directory/', 'Search the directory', 'button button-light')}</div></section>
+    <section class="home-paths wrap" aria-labelledby="home-paths-title"><div class="home-paths-heading"><span class="section-label">MORE TO EXPLORE</span><h2 id="home-paths-title">Choose your next stop.</h2></div><div class="home-path-grid">
+      ${homePath('about/', '01 / ABOUT', 'Get to know DEPNAV', 'Learn how the three branches fit within the Department.', 'Read about the Department')}
+      ${homePath('newsroom/', '02 / NEWSROOM', 'Follow the updates', 'Visit the newsroom for Department updates as they are published.', 'Visit the newsroom')}
+      ${homePath('faq/', '03 / FAQ', 'Find an answer', 'Start with the common questions about the Department and its branches.', 'Read the FAQ')}
+    </div></section>
+    <section class="action-strip wrap"><div><span class="section-label">${esc(text.actionLabel)}</span><h2>${esc(text.actionTitle)}</h2><p>${esc(text.actionText)}</p></div>${link('join/', 'See how to join', 'button button-dark')}</section>`;
+}
+
+function homeCommands() {
+  const groups = config.branchOrder.filter(id => org(id).unitIds.some(unitId => unit(unitId)?.page)).map(id => {
+    const branch = org(id);
+    return `<div class="home-command-group"><h3>${esc(branch.shortName)}</h3><div>${branch.unitIds.filter(unitId => unit(unitId)?.page).map(unitId => {
+      const item = unit(unitId);
+      return `<a href="${safeUrl(item.page)}"><span>${esc(item.code)}</span><strong>${esc(item.name)}</strong><span aria-hidden="true">↗</span></a>`;
+    }).join('')}</div></div>`;
+  }).join('');
+  return `<section class="home-commands wrap" aria-labelledby="home-commands-title"><div class="home-commands-intro"><span class="section-label">INSIDE THE DEPARTMENT</span><h2 id="home-commands-title">Follow the command structure.</h2><p>Go directly to a division, or see how every branch, headquarters, and unit connects.</p>${link('organization/', 'View the organisation chart')}</div><div class="home-command-groups">${groups}</div></section>`;
+}
+
+function homePath(href, label, title, description, action) {
+  return `<article class="home-path"><span class="section-label">${esc(label)}</span><h3>${esc(title)}</h3><p>${esc(description)}</p>${link(href, action)}</article>`;
 }
 
 function homeFeature() {
   const feature = config.homeFeature;
   if (!feature || !config.images[feature.imageId]?.src) return '';
-  return `<figure id="home-feature" class="home-photo-feature wrap">${image(feature.imageId, 'home-feature-image', true)}<figcaption><div><span class="section-label">${esc(feature.label)}</span><h2>${esc(feature.title)}</h2><p>${esc(feature.caption)}</p></div><a class="text-link" href="#branches">${esc(feature.linkLabel)} <span aria-hidden="true">↗</span></a></figcaption></figure>`;
-}
-
-function branchSpotlight() {
-  const branchIds = config.spotlight.branchIds.filter(id => org(id));
-  return `<section class="spotlight wrap" aria-labelledby="spotlight-title"><div class="spotlight-heading"><div><span class="section-label">BRANCH SPOTLIGHT</span><h2 id="spotlight-title">Explore each service.</h2></div><div class="spotlight-controls" aria-label="Choose a branch">${branchIds.map((id, index) => `<button type="button" data-spotlight-button="${esc(id)}" aria-pressed="${index === 0}">${esc(org(id).shortName)}</button>`).join('')}</div></div>${branchIds.map((id, index) => {
-    const data = org(id), photoId = config.spotlight.mediaByBranch[id], imageId = photoId && config.images[photoId]?.src ? photoId : data.imageId;
-    return `<article class="spotlight-panel ${esc(id)}" data-spotlight-panel="${esc(id)}" ${index ? 'hidden' : ''}><div class="spotlight-copy"><span>${esc(data.code)} / ${esc(data.strapline)}</span><h3>${esc(data.name)}</h3><p>${esc(data.description)}</p>${link(data.page, `Explore the ${data.shortName}`, 'button button-light')}</div><div class="spotlight-visual">${image(imageId, imageId === photoId ? 'spotlight-image spotlight-photo' : 'spotlight-image')}</div></article>`;
-  }).join('')}</section>`;
+  return `<figure id="home-feature" class="home-photo-feature wrap">${image(feature.imageId, 'home-feature-image', true)}<figcaption><div><span class="section-label">${esc(feature.label)}</span><h2>${esc(feature.title)}</h2><p>${esc(feature.caption)}</p></div>${link('media/', feature.linkLabel)}</figcaption></figure>`;
 }
 
 function about() {
@@ -293,12 +306,6 @@ menuButton.addEventListener('click', () => {
 document.querySelectorAll('.primary-nav a').forEach(anchor => anchor.addEventListener('click', () => {
   menuButton.setAttribute('aria-expanded', 'false');
   document.querySelector('.primary-nav').classList.remove('is-open');
-}));
-
-document.querySelectorAll('[data-spotlight-button]').forEach(button => button.addEventListener('click', () => {
-  const selected = button.dataset.spotlightButton;
-  document.querySelectorAll('[data-spotlight-button]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-  document.querySelectorAll('[data-spotlight-panel]').forEach(panel => { panel.hidden = panel.dataset.spotlightPanel !== selected; });
 }));
 
 document.querySelectorAll('[data-explorer-button]').forEach(button => button.addEventListener('click', () => {
