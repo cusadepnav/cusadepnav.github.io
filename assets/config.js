@@ -35,7 +35,7 @@ window.SITE_CONFIG = {
     'Vice President of the United States',
     'Secretary of Defense'
   ],
-  leadershipGroups: ['department', 'navy_hq', 'ffc', 'netc', 'nswc', 'marines_hq', 'ncis_hq'],
+  leadershipGroups: ['department', 'navy_hq', 'ffc', 'netc', 'nswc', 'marines_hq', 'mrr', 'tecom', 'ncis_hq'],
   divisionOrder: ['ffc', 'netc', 'nswc', 'marines_div', 'mrr', 'tecom', 'mesg'],
   homeFeature: { imageId: 'depnav_wide_wedge', label: 'DEPNAV WIDE WEDGE', title: 'The Department, together.', caption: 'A DEPNAV Wide Wedge formation. See this and more public imagery in the media gallery.', linkLabel: 'View the media gallery' },
 
@@ -68,7 +68,18 @@ window.SITE_CONFIG = {
     JORDANTHDRAGON1244: { displayName: 'JORDANTHDRAGON1244', robloxId: 393713970, profileUrl: 'https://www.roblox.com/users/393713970/profile', portrait: 'assets/avatars/393713970.png', portraitAlt: 'Roblox avatar of JORDANTHDRAGON1244' },
     boska1111m: { displayName: 'boska1111m', robloxId: 1064824385, profileUrl: 'https://www.roblox.com/users/1064824385/profile', portrait: 'assets/avatars/1064824385.png', portraitAlt: 'Roblox avatar of boska1111m' },
     randomguy5625: { displayName: 'randomguy5625', robloxId: 4956042612, profileUrl: 'https://www.roblox.com/users/4956042612/profile', portrait: 'assets/avatars/4956042612.png', portraitAlt: 'Roblox avatar of randomguy5625' },
-    jaybigheadrealy: { displayName: 'jaybigheadrealy', robloxId: 1897846774, profileUrl: 'https://www.roblox.com/users/1897846774/profile', portrait: 'assets/avatars/1897846774.png', portraitAlt: 'Roblox avatar of jaybigheadrealy' }
+    jaybigheadrealy: { displayName: 'jaybigheadrealy', robloxId: 1897846774, profileUrl: 'https://www.roblox.com/users/1897846774/profile', portrait: 'assets/avatars/1897846774.png', portraitAlt: 'Roblox avatar of jaybigheadrealy' },
+    Baggiewaggieisnice: { displayName: 'Baggiewaggieisnice', robloxId: 7572533151, profileUrl: 'https://www.roblox.com/users/7572533151/profile', portrait: 'assets/avatars/7572533151.png', portraitAlt: 'Roblox avatar of Baggiewaggieisnice' },
+    LosLucifero: { displayName: 'LosLucifero', robloxId: 1503257468, profileUrl: 'https://www.roblox.com/users/1503257468/profile', portrait: 'assets/avatars/1503257468.png', portraitAlt: 'Roblox avatar of LosLucifero' },
+    armymaxx20: { displayName: 'armymaxx20', robloxId: 1245062286, profileUrl: 'https://www.roblox.com/users/1245062286/profile', portrait: 'assets/avatars/1245062286.png', portraitAlt: 'Roblox avatar of armymaxx20' },
+    nyveraja: { displayName: 'nyveraja', robloxId: 9081832363, profileUrl: 'https://www.roblox.com/users/9081832363/profile', portrait: 'assets/avatars/9081832363.png', portraitAlt: 'Roblox avatar of nyveraja' },
+    KacTemplar: { displayName: 'KacTemplar', robloxId: 272958546, profileUrl: 'https://www.roblox.com/users/272958546/profile', portrait: 'assets/avatars/272958546.png', portraitAlt: 'Roblox avatar of KacTemplar' },
+    miki8767hh: { displayName: 'miki8767hh', robloxId: 1662788670, profileUrl: 'https://www.roblox.com/users/1662788670/profile', portrait: 'assets/avatars/1662788670.png', portraitAlt: 'Roblox avatar of miki8767hh' },
+    ballok642: { displayName: 'ballok642', robloxId: 1211588707, profileUrl: 'https://www.roblox.com/users/1211588707/profile', portrait: 'assets/avatars/1211588707.png', portraitAlt: 'Roblox avatar of ballok642' },
+    airdrummer02: { displayName: 'airdrummer02', robloxId: 589417847, profileUrl: 'https://www.roblox.com/users/589417847/profile', portrait: 'assets/avatars/589417847.png', portraitAlt: 'Roblox avatar of airdrummer02' },
+    ChillCxSubZero: { displayName: 'ChillCxSubZero', robloxId: 4952538452, profileUrl: 'https://www.roblox.com/users/4952538452/profile', portrait: 'assets/avatars/4952538452.png', portraitAlt: 'Roblox avatar of ChillCxSubZero' },
+    jerard012204: { displayName: 'jerard012204', robloxId: 273892581, profileUrl: 'https://www.roblox.com/users/273892581/profile', portrait: 'assets/avatars/273892581.png', portraitAlt: 'Roblox avatar of jerard012204' },
+    Fordescape7770: { displayName: 'Fordescape7770', robloxId: 1655367673, profileUrl: 'https://www.roblox.com/users/1655367673/profile', portrait: 'assets/avatars/1655367673.png', portraitAlt: 'Roblox avatar of Fordescape7770' }
   },
   // Change personId to reassign a role; personIds supports multiple holders. vacant displays Vacant.
   positions: {
@@ -103,7 +114,16 @@ window.SITE_CONFIG = {
     nswc_strategic_director: { title: 'Director of Strategic Warfare', grade: 'O8', organizationId: 'nswc', na: true },
     nswc_tactical_chief: { title: 'Chief of Tactical Advancement', grade: 'O7', organizationId: 'nswc', na: true },
     nswc_combat_advisor: { title: 'Combat Strategy Advisor', grade: 'O7', organizationId: 'nswc', personId: 'JORDANTHDRAGON1244' },
-    nswc_performance_liaison: { title: 'Team Performance Liaison', grade: 'O6', organizationId: 'nswc', personIds: ['boska1111m', 'randomguy5625', 'jaybigheadrealy'] }
+    nswc_performance_liaison: { title: 'Team Performance Liaison', grade: 'O6', organizationId: 'nswc', personIds: ['boska1111m', 'randomguy5625', 'jaybigheadrealy'] },
+    tecom_commanding_general: { title: 'Commanding General', organizationId: 'tecom', personId: 'Baggiewaggieisnice' },
+    tecom_deputy_commanding_general: { title: 'Deputy Commanding General', organizationId: 'tecom', personId: 'LosLucifero' },
+    tecom_chief_staff: { title: 'Chief of Staff', organizationId: 'tecom', personId: 'armymaxx20' },
+    mrr_commander: { title: 'Commander', organizationId: 'mrr', na: true },
+    mrr_deputy_commander: { title: 'Deputy Commander', organizationId: 'mrr', personIds: ['nyveraja', 'KacTemplar'] },
+    mrr_chief_combat_inspector: { title: 'Chief Combat Inspector', organizationId: 'mrr', personId: 'miki8767hh' },
+    mrr_discipline_advisor: { title: 'Discipline Advisor', organizationId: 'mrr', personId: 'ballok642' },
+    mrr_combat_secretary: { title: 'Combat Secretary', organizationId: 'mrr', personIds: ['airdrummer02', 'ChillCxSubZero'] },
+    mrr_discipline_secretary: { title: 'Discipline Secretary', organizationId: 'mrr', personIds: ['jerard012204', 'Fordescape7770'] }
   },
 
   // parentId records each relationship; ordered unitIds arrays control the displayed hierarchy.
@@ -146,8 +166,8 @@ window.SITE_CONFIG = {
     netc: { name: 'Naval Education & Training Command', code: 'NETC', type: 'division', parentId: 'navy_hq', page: 'navy/netc/', unitIds: ['pdc', 'rtc'], positionIds: ['netc_chief_education', 'netc_deputy_chief_education', 'netc_assistant_chief_education', 'netc_director_training', 'netc_senior_advisor'], imageId: 'netc' },
     nswc: { name: 'Naval Special Warfare Command', code: 'NSWC', type: 'division', parentId: 'navy_hq', page: 'navy/nswc/', unitIds: ['seal5', 'seal6', 'nswc_redacted'], positionIds: ['nswc_operations_commander', 'nswc_operations_deputy', 'nswc_strategic_director', 'nswc_tactical_chief', 'nswc_combat_advisor', 'nswc_performance_liaison'], imageId: 'nswc' },
     marines_div: { name: 'Marines', code: 'MARINES', type: 'division', parentId: 'marines_hq', page: 'marines/marines-division/', unitIds: [] },
-    mrr: { name: 'Marine Raiders Regiment', code: 'MRR', type: 'division', parentId: 'marines_hq', page: 'marines/mrr/', unitIds: ['mso'], imageId: 'mrr' },
-    tecom: { name: 'Training Education Command', code: 'TECOM', type: 'division', parentId: 'marines_hq', page: 'marines/tecom/', unitIds: [], imageId: 'tecom' },
+    mrr: { name: 'Marine Raiders Regiment', code: 'MRR', type: 'division', parentId: 'marines_hq', page: 'marines/mrr/', unitIds: ['mso'], positionIds: ['mrr_commander', 'mrr_deputy_commander', 'mrr_chief_combat_inspector', 'mrr_discipline_advisor', 'mrr_combat_secretary', 'mrr_discipline_secretary'], imageId: 'mrr' },
+    tecom: { name: 'Training and Education Command', code: 'TECOM', type: 'division', parentId: 'marines_hq', page: 'marines/tecom/', unitIds: [], positionIds: ['tecom_commanding_general', 'tecom_deputy_commanding_general', 'tecom_chief_staff'], imageId: 'tecom' },
     mesg: { name: 'Marine Embassy Security Group', code: 'MESG', type: 'division', parentId: 'marines_hq', page: 'marines/mesg/', unitIds: [], imageId: 'mesg' },
     csg9: { name: 'Carrier Strike Group 9', code: 'CSG 9', type: 'unit', parentId: 'ffc' },
     mesg2: { name: 'Maritime Expeditionary Security Group 2', code: 'MESG 2', type: 'unit', parentId: 'ffc' },
@@ -172,7 +192,7 @@ window.SITE_CONFIG = {
     nswc: { src: 'assets/logos/naval-special-warfare-command.png', alt: 'Naval Special Warfare Command seal', placeholder: 'Naval Special Warfare Command' },
     mso: { src: 'assets/logos/marine-special-operations.webp', alt: 'Marine Special Operations insignia', placeholder: 'Marine Special Operations' },
     mrr: { src: 'assets/logos/marine-raiders-regiment.webp', alt: 'Marine Raiders Regiment insignia', placeholder: 'Marine Raiders Regiment' },
-    tecom: { src: 'assets/logos/training-education-command.webp', alt: 'Training Education Command seal', placeholder: 'Training Education Command' },
+    tecom: { src: 'assets/logos/training-education-command.webp', alt: 'Training and Education Command seal', placeholder: 'Training and Education Command' },
     mesg: { src: 'assets/logos/marine-embassy-security-group.webp', alt: 'Marine Embassy Security Group insignia', placeholder: 'Marine Embassy Security Group' },
     depnav_wide_wedge: { src: 'assets/photos/depnav-wide-wedge.webp', alt: 'Wide view of the DEPNAV Wide Wedge formation in Roblox' },
     depnav_wide_wedge_front: { src: 'assets/photos/depnav-wide-wedge-front.webp', alt: 'Front view of the DEPNAV Wide Wedge formation in Roblox' }

@@ -234,8 +234,9 @@ function divisionPage(id) {
 
 function leadership() {
   const text = copy('leadership');
+  const groups = ['department', ...config.branchOrder.map(id => org(id).headquartersId)];
   return `${pageHero('03 / LEADERSHIP', 'The people', text.heroTitle, text.heroIntro)}
-    ${config.leadershipGroups.map(id => `<section class="wrap leader-group ${esc(id)}"><span class="section-label">${esc(entity(id).name)}</span><div class="leaders-grid">${positionIdsFor(id).map(roleId => roleCard(roleId, id)).join('')}</div></section>`).join('')}`;
+    ${groups.map(id => `<section class="wrap leader-group ${esc(id)}"><span class="section-label">${esc(entity(id).name)}</span><div class="leaders-grid">${positionIdsFor(id).map(roleId => roleCard(roleId, id)).join('')}</div></section>`).join('')}`;
 }
 
 function directory() {
@@ -246,9 +247,10 @@ function directory() {
     const branches = config.leadershipGroups.filter(groupId => positionIdsFor(groupId).includes(id)).map(groupId => groupId === 'department' ? groupId : branchForUnit(groupId));
     const branchIds = [...new Set(branches)];
     const branchLabels = branchIds.map(branchId => org(branchId).shortName).join(' / ');
+    const commandName = unit(role.organizationId)?.name || '';
     const pictures = role.people.length ? role.people.map(portrait).join('') : '<div class="directory-vacant-mark" aria-hidden="true">◌</div>';
-    const search = `${role.title} ${role.grade || ''} ${role.name} ${branchLabels} ${id}`.toLowerCase();
-    return `<article class="directory-entry" data-directory-entry data-kind="people" data-branches="${esc(branchIds.join(' '))}" data-search="${esc(search)}"><div class="directory-portrait ${role.people.length > 1 ? 'multiple' : ''}">${pictures}</div><div><span class="directory-meta">${esc(branchLabels)} / LEADERSHIP</span><h3>${roleHeading(role)}</h3><p>${personLinks(role)}</p></div></article>`;
+    const search = `${role.title} ${role.grade || ''} ${role.name} ${branchLabels} ${commandName} ${id}`.toLowerCase();
+    return `<article class="directory-entry" data-directory-entry data-kind="people" data-branches="${esc(branchIds.join(' '))}" data-search="${esc(search)}"><div class="directory-portrait ${role.people.length > 1 ? 'multiple' : ''}">${pictures}</div><div><span class="directory-meta">${esc([branchLabels, commandName, 'LEADERSHIP'].filter(Boolean).join(' / '))}</span><h3>${roleHeading(role)}</h3><p>${personLinks(role)}</p></div></article>`;
   });
   const units = Object.entries(config.units).filter(([, item]) => !/REDACTED/i.test(item.name)).map(([id, item]) => {
     const branchId = branchForUnit(id), branch = org(branchId), parent = unit(item.parentId);
